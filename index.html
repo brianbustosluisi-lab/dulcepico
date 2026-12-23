@@ -2,7 +2,7 @@
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dulce Pico</title>
 <meta name="description" content="Postres artesanales en General Pico, La Pampa. Elegí y hacé tu pedido por WhatsApp.">
-<meta property="og:title" content="Dulce Pico"><meta property="og:description" content="Postres artesanales en General Pico. Elegí y pedí por WhatsApp."><meta property="og:image" content="https://brianbustosluisi-lab.github.io/dulcepico/img/compartir.jpg"><meta property="og:url" content="https://brianbustosluisi-lab.github.io/dulcepico/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Dulce Pico"><meta property="og:description" content="Mirá el catálogo de postres artesanales de General Pico."><meta property="og:image" content="https://brianbustosluisi-lab.github.io/dulcepico/img/compartir.jpg"><meta property="og:url" content="https://brianbustosluisi-lab.github.io/dulcepico/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/sello.png">
 <style>
 @font-face{font-family:Shrikhand;src:url(letras/shrikhand-latin-400-normal.woff);font-display:swap}
@@ -52,9 +52,9 @@ const P=[
  ['red-velvet','Red velvet','Bizcocho rojo y crema suave, en tamaño individual.','el Red velvet'],
  ['tarta-cuatro-sabores','Tarta de cuatro sabores','Una sola tarta con cuatro sabores para compartir.','la Tarta de cuatro sabores'],
  ['tiramisu','Tiramisú','Capas de crema, café y cacao.','el Tiramisú']];
-const TEL='5492302525749',K='dulcepico',$=i=>document.getElementById(i),consulta=a=>`https://wa.me/${TEL}?text=`+encodeURIComponent(`¡Hola, Dulce Pico! Vi ${a} en el catálogo y me gustaría saber si hay disponibilidad y qué precio tiene${a.startsWith('los ')?'n':''}.`);let c={};
+const TEL='5492302525749',K='dulcepico',$=i=>document.getElementById(i),WEB='https://brianbustosluisi-lab.github.io/dulcepico/',consulta=(a,i)=>`https://wa.me/${TEL}?text=`+encodeURIComponent(`¡Hola, Dulce Pico! Vi ${a} en el catálogo y me gustaría saber si hay disponibilidad y qué precio tiene${a.startsWith('los ')?'n':''}.\n\n${WEB}${i}/`);let c={};
 try{c=JSON.parse(localStorage.getItem(K))||{}}catch{}
-$('lista').innerHTML=P.map(([i,n,d,a],j)=>`<article><button class="f" data-j="${j}" aria-label="Ver ${n} en grande"><img src="img/${i}.jpg" width="900" height="900" alt="${n}" loading="lazy"></button><div class="i"><h3>${n}</h3><p>${d}</p><div class="q"><button data-i="${i}" data-s="-1" aria-label="Quitar ${n}">−</button><output id="n-${i}">0</output><button data-i="${i}" data-s="1" aria-label="Agregar ${n}">+</button></div><a class="b co" target="_blank" rel="noopener" href="${consulta(a)}" aria-label="Consultar por ${n}">Consultar</a></div></article>`).join('');
+$('lista').innerHTML=P.map(([i,n,d,a],j)=>`<article><button class="f" data-j="${j}" aria-label="Ver ${n} en grande"><img src="img/${i}.jpg" width="900" height="900" alt="${n}" loading="lazy"></button><div class="i"><h3>${n}</h3><p>${d}</p><div class="q"><button data-i="${i}" data-s="-1" aria-label="Quitar ${n}">−</button><output id="n-${i}">0</output><button data-i="${i}" data-s="1" aria-label="Agregar ${n}">+</button></div><a class="b co" target="_blank" rel="noopener" href="${consulta(a,i)}" aria-label="Consultar por ${n}">Consultar</a></div></article>`).join('');
 const pintar=()=>{let t=0,l=[];for(const[i,n]of P){const q=Math.min(99,Math.max(0,+c[i]||0));c[i]=q;t+=q;if(q)l.push(`• ${q} x ${n}`);$('n-'+i).textContent=q;document.querySelector(`[data-i="${i}"][data-s="-1"]`).disabled=!q}
  $('barra').hidden=!t;document.body.classList.toggle('hay',t>0);$('cuenta').textContent=t==1?'1 producto':t+' productos';
  $('enviar').href=`https://wa.me/${TEL}?text=`+encodeURIComponent(`¡Hola, Dulce Pico! Quiero hacer este pedido:\n\n${l.join('\n')}\n\n¿Me confirman precio y entrega?`);
@@ -62,9 +62,12 @@ const pintar=()=>{let t=0,l=[];for(const[i,n]of P){const q=Math.min(99,Math.max(
 $('lista').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){c[b.dataset.i]=(c[b.dataset.i]||0)+ +b.dataset.s;pintar()}});
 pintar();
 let k=0;
-const ver=j=>{k=(j+P.length)%P.length;const[i,n,d,a]=P[k];$('vc').href=consulta(a);$('vi').src=`img/${i}.jpg`;$('vi').alt=n;$('vn').textContent=n;$('vd').textContent=d};
+const ver=j=>{k=(j+P.length)%P.length;const[i,n,d,a]=P[k];$('vc').href=consulta(a,i);$('vi').src=`img/${i}.jpg`;$('vi').alt=n;$('vn').textContent=n;$('vd').textContent=d};
 $('lista').addEventListener('click',e=>{const b=e.target.closest('.f');if(b){ver(+b.dataset.j);$('v').showModal()}});
 $('v').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)ver(k+ +b.dataset.p);else if(e.target===$('v')||e.target.id==='x')$('v').close()});
 $('v').addEventListener('keydown',e=>{if(e.key==='ArrowRight')ver(k+1);if(e.key==='ArrowLeft')ver(k-1)});
+// Link directo a un postre: .../dulcepico/lemon-pie/ abre esa foto
+const abrir=()=>{const j=P.findIndex(p=>'#'+p[0]===location.hash);if(j>=0){ver(j);if(!$('v').open)$('v').showModal()}};
+abrir();addEventListener('hashchange',abrir);
 }
 </script></body></html>
