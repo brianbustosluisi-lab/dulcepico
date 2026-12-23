@@ -26,7 +26,7 @@ article .f img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .q{display:flex;align-items:center;gap:14px;margin-top:8px}.q button{width:48px;height:48px;border:0;border-radius:50%;background:var(--ch);color:var(--a);font:700 26px/1 Gabarito,sans-serif;cursor:pointer}.q button:disabled{opacity:.3;cursor:default}.q output{font-size:24px;font-weight:700;min-width:28px;text-align:center}
 .f{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.f:focus-visible{outline-offset:-4px}.q .b{margin-left:auto;border:0;width:auto;height:auto;min-height:48px;border-radius:30px;background:var(--a);color:var(--ch);font:700 19px/1.2 Gabarito,sans-serif}
 dialog{border:0;padding:0;border-radius:22px;background:#fff;color:var(--ch);width:min(620px,92vw);max-height:94dvh;overflow:auto}dialog::backdrop{background:#43190cd9}dialog img{width:100%;aspect-ratio:1;max-height:64dvh;object-fit:cover}
-.h{margin-top:clamp(44px,6vw,76px)}article:nth-child(-n+2){grid-column:span 3}#lista article:nth-child(-n+2) .f img{aspect-ratio:4/3}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}article.w{grid-column:span 6!important;display:grid;grid-template-columns:2fr 1fr}.w .i{justify-content:center}.w .i p{flex:none}article:nth-child(-n+2){grid-column:span 3}article:nth-child(-n+2) .f img{aspect-ratio:4/3}
 .co{margin-top:10px;background:var(--ch);color:var(--a)}
 .n{background:#fff}.n>div{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(28px,5vw,72px);align-items:center}.n img{width:100%;max-width:400px;margin:auto}.n p{max-width:58ch;margin-top:14px}.n .g1{font-size:23px;font-weight:700;line-height:1.3}.n .co{margin-top:24px}
 .m{background:var(--a)}.m>div{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}.m p{max-width:44ch;margin-top:10px}.m .b{background:var(--ch);color:var(--a)}
@@ -34,12 +34,12 @@ dialog{border:0;padding:0;border-radius:22px;background:#fff;color:var(--ch);wid
 footer{background:var(--n);color:#fff;text-align:center;padding:40px 18px 48px;font-weight:700;font-size:21px}footer img{width:170px;margin:0 auto 16px}.r{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}.ig{font-weight:700;display:inline-block;padding:6px 0}
 #barra{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:620px;margin:auto;background:var(--ch);color:#fff;border-radius:36px;padding:10px 10px 10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 28px #43190c66}#barra[hidden]{display:none}#barra .b{min-height:48px;padding:8px 20px;font-size:18px;white-space:nowrap}
 .hay footer{padding-bottom:130px}
-@media(max-width:860px){article,article:nth-child(-n+2){grid-column:span 3}#lista article:nth-child(-n+2) .f img{aspect-ratio:1}#lista article:last-child{grid-column:span 6}#lista article:last-child .f img{aspect-ratio:3/2}}
-@media(max-width:640px){.n>div{grid-template-columns:1fr}.n img{max-width:240px}.n .co{width:100%}header{grid-template-columns:1fr}header>img{height:auto;aspect-ratio:1;order:2}.t{align-items:center;text-align:center;padding-block:26px 32px}ol{grid-template-columns:1fr}article,article:nth-child(-n+2),#lista article:last-child{grid-column:span 6}#lista article:last-child .f img{aspect-ratio:1}.m>div>*{width:100%}}
+@media(max-width:860px){article.w{display:flex}article,article:nth-child(-n+2){grid-column:span 3}article:nth-child(-n+2) .f img{aspect-ratio:1}article:nth-child(5){grid-column:span 6}article:nth-child(5) .f img{aspect-ratio:3/2}}
+@media(max-width:640px){.n>div{grid-template-columns:1fr}.n img{max-width:240px}.n .co{width:100%}header{grid-template-columns:1fr}header>img{height:auto;aspect-ratio:1;order:2}.t{align-items:center;text-align:center;padding-block:26px 32px}ol{grid-template-columns:1fr}article,article:nth-child(-n+2),article:nth-child(5){grid-column:span 6}article:nth-child(5) .f img{aspect-ratio:1}.m>div>*{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header><div class="t"><img src="img/sello.png" width="640" height="640" alt="Dulce Pico, tartas, postres y alfajores"><h1>Postres artesanales en General Pico</h1><p>Mirá el catálogo y pedí por WhatsApp: <span style="white-space:nowrap">2302 52-5749</span></p><a class="b" href="#postres">Ver el catálogo</a></div><img src="img/portada.jpg" width="1080" height="1380" alt="Bandeja llena de brownies con dulce de leche y merengue tostado"></header>
-<main><section id="postres"><h2>Nuestros postres</h2><p style="margin-top:10px">Tocá una foto para verla en grande. ¿Tenés dudas? Tocá Consultar. ¿Ya sabés qué querés? Sumá las cantidades y enviá todo junto.</p><div class="g" id="lista"></div><h2 class="h">Tortas de cumpleaños</h2><p style="margin-top:10px">Las hacemos por pedido y con el tema que elijas. Estas son algunas que ya hicimos.</p><div class="g" id="tortas"></div></section>
+<main><section id="postres"><h2>Nuestros postres</h2><p style="margin-top:10px">Tocá una foto para verla en grande. ¿Tenés dudas? Tocá Consultar. ¿Ya sabés qué querés? Sumá las cantidades y enviá todo junto.</p><div class="g" id="lista"></div></section>
 <section class="n" id="nosotros"><div><img src="img/delantal.png" width="626" height="800" alt="Delantal con el logo de Dulce Pico" loading="lazy"><div><h2>Nosotros</h2><p class="g1">Soy Keila Paz, y Dulce Pico es mi emprendimiento de cosas dulces.</p><p>Soy de General Pico, La Pampa, y de ahí viene el nombre. Preparo tartas, brownies, lemon pie, tiramisú y alfajores, todo artesanal: para la merienda, para el postre del domingo o para ese antojo que no puede esperar.</p><p><b>¿Se viene un cumpleaños? También hago tortas por pedido.</b> Contame la fecha, cuántos van a ser y cómo te la imaginás, y la pensamos juntos.</p><p>Escribime y vemos qué te preparo.</p><a class="b co" target="_blank" rel="noopener" href="https://wa.me/5492302525749?text=%C2%A1Hola%2C%20Dulce%20Pico%21%20Quer%C3%ADa%20consultar%20por%20una%20torta%20de%20cumplea%C3%B1os%20por%20pedido.%0A%0APara%20qu%C3%A9%20fecha%3A%20%0APara%20cu%C3%A1ntas%20personas%3A%20">Consultar por una torta</a><p>Mirá lo que voy haciendo en Instagram: <a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/dulce.pic0/">@dulce.pic0</a></p></div></div></section>
 <section class="m"><div><div><h2>¿Buscás otra cosa?</h2><p>También hacemos alfajores artesanales y tartas frutales. Escribinos y te contamos qué hay.</p></div><a class="b" target="_blank" rel="noopener" href="https://wa.me/5492302525749?text=%C2%A1Hola%2C%20Dulce%20Pico!%20Quer%C3%ADa%20consultar%20por%20alfajores%20y%20tartas%20frutales.">Preguntar por WhatsApp</a></div></section>
 <section class="p"><h2>Cómo pedir</h2><ol><li><b>Consultá o elegí</b>Preguntá por un postre o sumá varios con el botón +.</li><li><b>Enviá</b>Se abre WhatsApp con el mensaje ya escrito. Podés cambiarlo.</li><li><b>Coordinamos</b>Te confirmamos precio, día y entrega.</li></ol></section></main>
@@ -55,25 +55,29 @@ const P=[
  ['red-velvet','Red velvet','Bizcocho rojo y crema suave, en tamaño individual.','el Red velvet'],
  ['tarta-cuatro-sabores','Tarta de cuatro sabores','Una sola tarta con cuatro sabores para compartir.','la Tarta de cuatro sabores'],
  ['tiramisu','Tiramisú','Capas de crema, café y cacao.','el Tiramisú'],
- ['torta-cumple','Torta de Argentina','Celeste y blanca, con las tres estrellas.','la Torta de Argentina'],
- ['torta-princesa','Torta de princesa','Cielo, nubes y su princesa arriba.','la Torta de princesa']];
+ ['torta-cumple','Tortas de cumpleaños','Las hacemos por pedido y con el tema que elijas. Estas son muestras de algunas que ya hicimos.','las Tortas de cumpleaños',[
+  // Para sumar una muestra: agregá una línea acá y su foto en img/
+  ['torta-cumple','Muestra: torta de Argentina'],
+  ['torta-princesa','Muestra: torta de princesa']]]];
 const TEL='5492302525749',K='dulcepico',$=i=>document.getElementById(i),esTorta=i=>i.startsWith('torta-'),WEB='https://brianbustosluisi-lab.github.io/dulcepico/',consulta=(a,i)=>`https://wa.me/${TEL}?text=`+encodeURIComponent(`¡Hola, Dulce Pico! Vi ${a} en el catálogo y me gustaría saber si hay disponibilidad y qué precio tiene${/^(los|las) /.test(a)?'n':''}.${esTorta(i)?'\n\nPara qué fecha: \nPara cuántas personas: \nTema: ':''}\n\n${WEB}${i}/`);let c={};
 try{c=JSON.parse(localStorage.getItem(K))||{}}catch{}
-const tarjeta=([i,n,d,a],j)=>`<article><button class="f" data-j="${j}" aria-label="Ver ${n} en grande"><img src="img/${i}.jpg" width="900" height="900" alt="${n}" loading="lazy"></button><div class="i"><h3>${n}</h3><p>${d}</p><div class="q"><button data-i="${i}" data-s="-1" aria-label="Quitar ${n}">−</button><output id="n-${i}">0</output><button data-i="${i}" data-s="1" aria-label="Agregar ${n}">+</button></div><a class="b co" target="_blank" rel="noopener" href="${consulta(a,i)}" aria-label="Consultar por ${n}">Consultar</a></div></article>`,armar=(id,ok)=>$(id).innerHTML=P.map((p,j)=>ok(p[0])?tarjeta(p,j):'').join('');
-armar('lista',i=>!esTorta(i));armar('tortas',esTorta);
-const pintar=()=>{let t=0,l=[];for(const[i,n]of P){const q=Math.min(99,Math.max(0,+c[i]||0));c[i]=q;t+=q;if(q)l.push(`• ${q} x ${n}`);$('n-'+i).textContent=q;document.querySelector(`[data-i="${i}"][data-s="-1"]`).disabled=!q}
+// F: todas las fotos en orden, para pasar de una a otra en grande
+const F=P.flatMap(p=>(p[4]||[[p[0],p[2]]]).map(([img,d])=>({p,img,d})));
+const foto=({p,img},j)=>`<button class="f" data-j="${j}" aria-label="Ver ${p[1]} en grande"><img src="img/${img}.jpg" width="900" height="900" alt="${p[1]}" loading="lazy"></button>`;
+$('lista').innerHTML=P.map(p=>{const[i,n,d,a,m]=p,fs=F.map((x,j)=>x.p==p?foto(x,j):'').join('');return `<article${m?' class="w"':''}>${m?`<div class="gal">${fs}</div>`:fs}<div class="i"><h3>${n}</h3><p>${d}</p><div class="q"><button data-i="${i}" data-s="-1" aria-label="Quitar ${n}">−</button><output id="n-${i}">0</output><button data-i="${i}" data-s="1" aria-label="Agregar ${n}">+</button></div><a class="b co" target="_blank" rel="noopener" href="${consulta(a,i)}" aria-label="Consultar por ${n}">Consultar</a></div></article>`}).join('');
+const pintar=()=>{let t=0,l=[];for(const[i,n]of P){const q=Math.min(99,Math.max(0,+c[i]||0));c[i]=q;t+=q;if(q)l.push(`• ${q} x ${n.replace('Tortas','Torta')}`);$('n-'+i).textContent=q;document.querySelector(`[data-i="${i}"][data-s="-1"]`).disabled=!q}
  $('barra').hidden=!t;document.body.classList.toggle('hay',t>0);$('cuenta').textContent=t==1?'1 producto':t+' productos';
  $('enviar').href=`https://wa.me/${TEL}?text=`+encodeURIComponent(`¡Hola, Dulce Pico! Quiero hacer este pedido:\n\n${l.join('\n')}\n\n¿Me confirman precio y entrega?`);
  try{localStorage.setItem(K,JSON.stringify(c))}catch{}};
-for(const id of['lista','tortas'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){c[b.dataset.i]=(c[b.dataset.i]||0)+ +b.dataset.s;pintar()}});
+$('lista').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){c[b.dataset.i]=(c[b.dataset.i]||0)+ +b.dataset.s;pintar()}});
 pintar();
 let k=0;
-const ver=j=>{k=(j+P.length)%P.length;const[i,n,d,a]=P[k];$('vc').href=consulta(a,i);$('vi').src=`img/${i}.jpg`;$('vi').alt=n;$('vn').textContent=n;$('vd').textContent=d};
-for(const id of['lista','tortas'])$(id).addEventListener('click',e=>{const b=e.target.closest('.f');if(b){ver(+b.dataset.j);$('v').showModal()}});
+const ver=j=>{k=(j+F.length)%F.length;const{p:[,n,,a],img,d}=F[k];$('vc').href=consulta(a,img);$('vi').src=`img/${img}.jpg`;$('vi').alt=n;$('vn').textContent=n;$('vd').textContent=d};
+$('lista').addEventListener('click',e=>{const b=e.target.closest('.f');if(b){ver(+b.dataset.j);$('v').showModal()}});
 $('v').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)ver(k+ +b.dataset.p);else if(e.target===$('v')||e.target.id==='x')$('v').close()});
 $('v').addEventListener('keydown',e=>{if(e.key==='ArrowRight')ver(k+1);if(e.key==='ArrowLeft')ver(k-1)});
 // Link directo a un postre: .../dulcepico/lemon-pie/ abre esa foto
-const abrir=()=>{const j=P.findIndex(p=>'#'+p[0]===location.hash);if(j>=0){ver(j);if(!$('v').open)$('v').showModal()}};
+const abrir=()=>{const j=F.findIndex(x=>'#'+x.img===location.hash);if(j>=0){ver(j);if(!$('v').open)$('v').showModal()}};
 abrir();addEventListener('hashchange',abrir);
 }
 </script></body></html>
