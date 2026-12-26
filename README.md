@@ -1,5 +1,5 @@
-# Dulce Pico
+# Mirá y Pedí
 
-Catálogo online de postres artesanales, General Pico, La Pampa.
+Catálogos para mirar y pedir por WhatsApp.
 
-https://brianbustosluisi-lab.github.io/dulcepico/
+- Dulce Pico: https://miraypedi.app/dulcepico/
